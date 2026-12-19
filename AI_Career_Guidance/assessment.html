@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Assessment | AI Career Guide</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .assessment {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        .assessment h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f4f6fc;
+            border-radius: 10px;
+        }
+
+        .question h3 {
+            margin-bottom: 15px;
+        }
+
+        .question label {
+            display: block;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+
+        .question input {
+            margin-right: 8px;
+        }
+
+        button {
+            background: #3730a3;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #e0e7ff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>AI Career Guide</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assessment.html">Assessment</a>
+    </nav>
+</header>
+
+<div class="assessment">
+
+    <h1>Career Assessment</h1>
+    <p>Answer these questions to discover suitable career paths.</p>
+
+    <form id="assessmentForm">
+
+        <div class="question">
+            <h3>1. Which subject interests you most?</h3>
+
+            <label>
+                <input type="radio" name="q1" value="data" required>
+                Mathematics and Statistics
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="ai">
+                Artificial Intelligence
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="web">
+                Computer Programming
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="security">
+                Cyber Security
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>2. What type of work do you enjoy?</h3>
+
+            <label>
+                <input type="radio" name="q2" value="data" required>
+                Analysing data and finding patterns
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="ai">
+                Creating intelligent applications
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="web">
+                Designing and developing websites
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="security">
+                Protecting systems and information
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>3. Which skill would you like to improve?</h3>
+
+            <label>
+                <input type="radio" name="q3" value="data" required>
+                Python, SQL and Excel
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="ai">
+                Machine Learning and AI
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="web">
+                HTML, CSS and JavaScript
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="security">
+                Networking and Security
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>4. What is your preferred career environment?</h3>
+
+            <label>
+                <input type="radio" name="q4" value="data" required>
+                Working with reports and business insights
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="ai">
+                Researching and building smart solutions
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="web">
+                Building websites and applications
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="security">
+                Monitoring and securing computer systems
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>5. Which activity sounds most interesting?</h3>
+
+            <label>
+                <input type="radio" name="q5" value="data" required>
+                Creating data visualisations
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="ai">
+                Training an AI model
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="web">
+                Creating an interactive website
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="security">
+                Finding security vulnerabilities
+            </label>
+        </div>
+
+        <button type="submit">Generate My Career Result</button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("assessmentForm");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const answers = new FormData(form);
+
+    let scores = {
+        data: 0,
+        ai: 0,
+        web: 0,
+        security: 0
+    };
+
+    for (let i = 1; i <= 5; i++) {
+        scores[answers.get("q" + i)]++;
+    }
+
+    const careers = {
+        data: "Data Analyst",
+        ai: "AI / Machine Learning Engineer",
+        web: "Web Developer",
+        security: "Cyber Security Analyst"
+    };
+
+    const descriptions = {
+        data: "You enjoy analysing information and finding useful insights. Learn Python, SQL, Excel and Power BI.",
+        ai: "You are interested in intelligent technologies. Learn Python, Mathematics and Machine Learning.",
+        web: "You enjoy programming and building applications. Learn HTML, CSS, JavaScript and backend development.",
+        security: "You are interested in protecting digital systems. Learn Networking, Linux and Cyber Security."
+    };
+
+    const sorted = Object.entries(scores)
+        .sort((a, b) => b[1] - a[1]);
+
+    const topCareer = sorted[0][0];
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h2>Your Career Assessment Result</h2>
+        <h3>Recommended Career: ${careers[topCareer]}</h3>
+        <p>${descriptions[topCareer]}</p>
+        <br>
+        <h3>Your Scores</h3>
+        <p>Data Analytics: ${scores.data}/5</p>
+        <p>Artificial Intelligence: ${scores.ai}/5</p>
+        <p>Web Development: ${scores.web}/5</p>
+        <p>Cyber Security: ${scores.security}/5</p>
+        <br>
+        <button onclick="window.location.href='recommendations.html'">
+            View Career Recommendations
+        </button>
+    `;
+
+    localStorage.setItem("careerScores", JSON.stringify(scores));
+    localStorage.setItem("recommendedCareer", careers[topCareer]);
+
+});
+
+</script>
+
+</body>
+</html>

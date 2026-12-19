@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Roadmap | AI Career Guide</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #172554;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin: 15px 0 35px;
+        }
+
+        .roadmap-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000012;
+            border-left: 5px solid #6366f1;
+        }
+
+        .roadmap-card h2 {
+            color: #3730a3;
+            margin-bottom: 15px;
+        }
+
+        .roadmap-card li {
+            margin: 12px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 7px 12px;
+            margin: 5px;
+            border-radius: 20px;
+        }
+
+        .progress-container {
+            background: #ddd;
+            height: 12px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            background: #16a34a;
+            height: 12px;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        .task {
+            margin: 12px 0;
+        }
+
+        .task input {
+            margin-right: 10px;
+        }
+
+        .task label {
+            cursor: pointer;
+        }
+
+        .progress-text {
+            font-weight: bold;
+            color: #15803d;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>AI Career Guide</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assessment.html">Assessment</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Your Personalized Learning Roadmap</h1>
+
+    <p class="subtitle">
+        Follow these learning stages to develop your career skills.
+    </p>
+
+    <div class="roadmap-card">
+        <h2>Stage 1: Programming Fundamentals</h2>
+        <p>Build a strong programming foundation.</p>
+
+        <span class="tag">Python</span>
+        <span class="tag">Variables</span>
+        <span class="tag">Loops</span>
+        <span class="tag">Functions</span>
+        <span class="tag">OOP</span>
+
+        <ul>
+            <li>Learn Python basics.</li>
+            <li>Understand data types and operators.</li>
+            <li>Practice loops and functions.</li>
+            <li>Learn Object-Oriented Programming.</li>
+        </ul>
+    </div>
+
+    <div class="roadmap-card">
+        <h2>Stage 2: Database and Data Handling</h2>
+        <p>Learn to store, retrieve and manage information.</p>
+
+        <span class="tag">SQL</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Excel</span>
+
+        <ul>
+            <li>Learn SQL commands.</li>
+            <li>Practice SELECT, INSERT, UPDATE and DELETE.</li>
+            <li>Learn joins and aggregate functions.</li>
+            <li>Understand Excel formulas and tables.</li>
+        </ul>
+    </div>
+
+    <div class="roadmap-card">
+        <h2>Stage 3: Data Analytics</h2>
+        <p>Develop the ability to analyse and understand data.</p>
+
+        <span class="tag">NumPy</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Statistics</span>
+
+        <ul>
+            <li>Learn NumPy arrays.</li>
+            <li>Learn Pandas data manipulation.</li>
+            <li>Practice data cleaning.</li>
+            <li>Understand data visualisation.</li>
+        </ul>
+    </div>
+
+    <div class="roadmap-card">
+        <h2>Stage 4: Data Visualisation</h2>
+        <p>Present useful insights through dashboards.</p>
+
+        <span class="tag">Power BI</span>
+        <span class="tag">Charts</span>
+        <span class="tag">Dashboards</span>
+
+        <ul>
+            <li>Learn Power BI fundamentals.</li>
+            <li>Create interactive dashboards.</li>
+            <li>Understand business insights.</li>
+        </ul>
+    </div>
+
+    <div class="roadmap-card">
+        <h2>Stage 5: Practical Projects</h2>
+        <p>Apply your knowledge to real-world problems.</p>
+
+        <ul>
+            <li>Student Performance Analysis.</li>
+            <li>Sales Data Dashboard.</li>
+            <li>College Admission Analysis.</li>
+            <li>Build a personal portfolio.</li>
+        </ul>
+    </div>
+
+    <div class="roadmap-card">
+
+        <h2>My Learning Progress</h2>
+
+        <p>Tick the topics you have completed.</p>
+
+        <div id="tasks">
+
+            <div class="task">
+                <label>
+                    <input type="checkbox" class="topic">
+                    Python Fundamentals
+                </label>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox" class="topic">
+                    SQL and MySQL
+                </label>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox" class="topic">
+                    Excel
+                </label>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox" class="topic">
+                    NumPy and Pandas
+                </label>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox" class="topic">
+                    Power BI
+                </label>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox" class="topic">
+                    Practical Projects
+                </label>
+            </div>
+
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <p class="progress-text" id="progressText">
+            0% Completed
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+const checkboxes = document.querySelectorAll(".topic");
+
+const progressBar = document.getElementById("progressBar");
+
+const progressText = document.getElementById("progressText");
+
+function updateProgress() {
+
+    let completed = 0;
+
+    checkboxes.forEach((checkbox, index) => {
+
+        if (checkbox.checked) {
+            completed++;
+        }
+
+        localStorage.setItem(
+            "roadmapTask" + index,
+            checkbox.checked
+        );
+
+    });
+
+    let percentage = Math.round(
+        (completed / checkboxes.length) * 100
+    );
+
+    progressBar.style.width = percentage + "%";
+
+    progressText.textContent =
+        percentage + "% Completed (" +
+        completed + "/" + checkboxes.length + " topics)";
+}
+
+checkboxes.forEach((checkbox, index) => {
+
+    checkbox.checked =
+        localStorage.getItem("roadmapTask" + index) === "true";
+
+    checkbox.addEventListener("change", updateProgress);
+
+});
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
